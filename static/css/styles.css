@@ -1,0 +1,649 @@
+/* ==========================================================================
+   Happy Birthday — Textured Cotton Stationery Edition
+   ========================================================================== */
+
+:root {
+  --ink: #131110;
+  --ink-soft: #262220;
+  --ink-muted: #5c534c;
+  --blush: #e593a8;
+  --blush-deep: #c96883;
+  --gold-warm: #f7c56b;
+  --paper-fallback: #f4f1eb;
+  --font-display: "Playfair Display", "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  color: var(--ink);
+  background-color: var(--paper-fallback);
+  background-image: url("/static/images/paper-bg.jpg");
+  background-repeat: repeat;
+  background-size: 560px 560px;
+  background-position: center top;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soft subtle warm paper vignette for depth without altering the ivory surface */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(255, 253, 249, 0.14) 0%,
+    rgba(232, 224, 212, 0.18) 100%
+  );
+  z-index: 0;
+}
+
+#ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Subtle floating corner controls */
+.micro-controls {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 30;
+}
+
+.micro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 20, 18, 0.14);
+  background: rgba(252, 249, 244, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.micro-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 252, 248, 0.96);
+  border-color: rgba(22, 20, 18, 0.28);
+  box-shadow: 0 6px 18px rgba(32, 24, 18, 0.08);
+}
+
+.micro-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.micro-btn--rose {
+  border-color: rgba(201, 104, 131, 0.34);
+  color: #8f3b54;
+}
+
+.micro-btn--rose:hover {
+  border-color: rgba(201, 104, 131, 0.6);
+  background: rgba(255, 245, 248, 0.96);
+}
+
+.spark-dot {
+  color: var(--blush-deep);
+  font-size: 0.85rem;
+}
+
+/* Main Stage — fits elegantly inside desktop viewport with generous editorial air */
+.card-stage {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: clamp(26px, 4.2vh, 52px) clamp(16px, 3vw, 44px) clamp(14px, 2.4vh, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 2.2vh, 26px);
+}
+
+/* ==========================================================================
+   Top Headline: Bold ALL-CAPS HAPPY BIRTHDAY + Enlarged Pink Ribbon Bow
+   ========================================================================== */
+
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: clamp(4px, 1vh, 14px);
+  user-select: none;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  line-height: 0.96;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.title-word--happy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(3.3rem, 7.2vw, 6.2rem);
+  animation-delay: 0.08s;
+}
+
+.title-word--birthday {
+  font-size: clamp(3.3rem, 7.2vw, 6.2rem);
+  margin-top: clamp(10px, 1.4vh, 18px);
+  animation-delay: 0.24s;
+}
+
+/* Enlarged crisp pink coquette ribbon bow nestled right beside HAPPY */
+.ribbon-anchor {
+  position: absolute;
+  left: calc(100% + clamp(8px, 1.05vw, 16px));
+  top: 38%;
+  transform: translateY(-50%);
+  width: clamp(92px, 11vw, 148px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pink-ribbon {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(176, 98, 118, 0.16));
+  opacity: 0;
+  transform: scale(0.74) rotate(-8deg);
+  animation:
+    ribbonPop 0.95s cubic-bezier(0.2, 1.15, 0.35, 1) 0.34s forwards,
+    ribbonFloat 5.2s ease-in-out 1.35s infinite;
+}
+
+@keyframes heroReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ribbonPop {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(5deg);
+  }
+}
+
+@keyframes ribbonFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(8.5deg);
+  }
+}
+
+/* ==========================================================================
+   Dynamic Wishes Section
+   ========================================================================== */
+
+.wishes-section {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(12px, 2vh, 20px);
+}
+
+.wishes-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.2vh, 14px);
+  min-height: 5.2rem;
+}
+
+.wish-line {
+  font-family: var(--font-body);
+  color: var(--ink-soft);
+  line-height: 1.42;
+  letter-spacing: 0.015em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.3em;
+  row-gap: 0.08em;
+}
+
+.wish-line--primary {
+  font-size: clamp(1.48rem, 2.55vw, 2.15rem);
+  font-weight: 600;
+}
+
+.wish-line--secondary {
+  font-size: clamp(1.36rem, 2.3vw, 1.98rem);
+  font-weight: 500;
+  max-width: 680px;
+}
+
+/* Dynamic streaming word bloom */
+.wish-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(3px);
+  animation: wordBloom 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wish-word--accent {
+  font-weight: 700;
+  font-style: italic;
+  color: #1c1517;
+  background-image: linear-gradient(120deg, rgba(229, 147, 168, 0.28) 0%, rgba(247, 197, 107, 0.24) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 34%;
+  background-position: 0 88%;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+@keyframes wordBloom {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Hand-drawn Infinity-Heart Emblem (matching reference screenshot) */
+.infinity-accent {
+  width: clamp(118px, 14vw, 156px);
+  height: auto;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.infinity-accent.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.infinity-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.infinity-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.35s cubic-bezier(0.35, 0, 0.25, 1);
+}
+
+.infinity-accent.is-visible .infinity-path {
+  stroke-dashoffset: 0;
+}
+
+.infinity-heart {
+  opacity: 0;
+  transform-origin: 139.6px 46.5px;
+  transform: scale(0.4);
+  transition: opacity 0.45s ease 0.9s, transform 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) 0.9s;
+}
+
+.infinity-accent.is-visible .infinity-heart {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   Bottom Showcase: Left Tulip Bouquet · Centered Crisp Cake · Right Tulip Bouquet
+   ========================================================================== */
+
+.botanical-showcase {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr) minmax(0, 1fr);
+  align-items: end;
+  justify-items: center;
+  gap: clamp(8px, 2vw, 32px);
+  margin-top: auto;
+  padding-top: clamp(4px, 1vh, 12px);
+}
+
+/* Flower Bouquets */
+.bouquet-wrap {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  animation: bouquetRise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+.bouquet-wrap--left {
+  justify-self: start;
+  justify-content: flex-start;
+  transform: translate(-18px, 22px);
+}
+
+.bouquet-wrap--right {
+  justify-self: end;
+  justify-content: flex-end;
+  transform: translate(18px, 22px);
+}
+
+.bouquet-img {
+  width: clamp(190px, 25vw, 325px);
+  max-height: 41vh;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  image-rendering: auto;
+  filter: drop-shadow(0 10px 20px rgba(45, 36, 28, 0.08));
+  transform-origin: bottom center;
+}
+
+.bouquet-img--left {
+  transform: scaleX(-1);
+  animation: swayLeft 7.2s ease-in-out 1.6s infinite;
+}
+
+.bouquet-img--right {
+  animation: swayRight 7.2s ease-in-out 1.9s infinite;
+}
+
+@keyframes bouquetRise {
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes swayLeft {
+  0%, 100% {
+    transform: scaleX(-1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(1.6deg);
+  }
+}
+
+@keyframes swayRight {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+/* Centered Crisp Line-Art Birthday Cake */
+.cake-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  outline: none;
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  animation: cakeRise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+.cake-wrap:focus-visible .cake-frame {
+  outline: 2px dashed rgba(201, 104, 131, 0.65);
+  outline-offset: 8px;
+  border-radius: 14px;
+}
+
+.cake-frame {
+  position: relative;
+  display: inline-block;
+  width: min(clamp(185px, 21vw, 275px), calc(39vh * 667 / 927));
+  aspect-ratio: 667 / 927;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cake-wrap:hover .cake-frame {
+  transform: translateY(-4px) scale(1.018);
+}
+
+.cake-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  z-index: 2;
+  image-rendering: auto;
+}
+
+/* Warm golden glowing halos aligned right behind the hand-drawn ink flames */
+.candle-glow {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1 / 1.35;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 224, 128, 0.88) 0%,
+    rgba(255, 178, 86, 0.48) 42%,
+    rgba(255, 155, 92, 0) 74%
+  );
+  filter: blur(2.5px);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.candle-glow--left {
+  left: 45.35%;
+  top: 7.91%;
+  animation: candleFlicker 2.2s ease-in-out infinite;
+}
+
+.candle-glow--right {
+  left: 66.18%;
+  top: 8.43%;
+  animation: candleFlicker 2.55s ease-in-out 0.45s infinite;
+}
+
+.cake-wrap.candles-blown .candle-glow {
+  opacity: 0;
+  animation: none;
+}
+
+/* Soft twinkling highlight near the hand-drawn 4-point star */
+.cake-sparkle {
+  position: absolute;
+  left: 7%;
+  top: 74%;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 197, 107, 0.34) 0%, rgba(247, 197, 107, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+  animation: sparklePulse 3.2s ease-in-out infinite;
+}
+
+.cake-hint {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+  opacity: 0.78;
+  transition: opacity 0.25s ease, color 0.25s ease;
+  user-select: none;
+}
+
+.cake-wrap:hover .cake-hint {
+  opacity: 1;
+  color: var(--blush-deep);
+}
+
+@keyframes cakeRise {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1.12, 1.18);
+  }
+  55% {
+    opacity: 0.76;
+    transform: translate(-49%, -49%) scale(0.95, 1.02);
+  }
+  80% {
+    opacity: 0.96;
+    transform: translate(-51%, -51%) scale(1.08, 1.13);
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .title-word--happy,
+  .title-word--birthday {
+    font-size: clamp(2.6rem, 9.2vw, 4.4rem);
+  }
+
+  .ribbon-anchor {
+    width: clamp(68px, 13.5vw, 110px);
+    left: calc(100% + 6px);
+  }
+
+  .botanical-showcase {
+    grid-template-columns: 1fr 0.95fr 1fr;
+    gap: 6px;
+  }
+
+  .bouquet-img {
+    width: clamp(115px, 28vw, 240px);
+  }
+
+  .cake-frame {
+    width: min(clamp(120px, 26vw, 220px), calc(36vh * 667 / 927));
+  }
+}
+
+@media (max-width: 580px) {
+  .micro-controls {
+    top: 10px;
+    right: 12px;
+  }
+
+  .micro-btn {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+
+  .card-stage {
+    padding-top: 54px;
+    gap: 16px;
+  }
+
+  .title-word--happy,
+  .title-word--birthday {
+    font-size: clamp(2.25rem, 9.6vw, 3.3rem);
+  }
+
+  .title-word--happy {
+    margin-right: 48px;
+  }
+
+  .ribbon-anchor {
+    width: clamp(58px, 16vw, 82px);
+    left: calc(100% + 5px);
+  }
+
+  .wish-line--primary {
+    font-size: 1.32rem;
+  }
+
+  .wish-line--secondary {
+    font-size: 1.22rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
